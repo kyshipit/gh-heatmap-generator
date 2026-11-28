@@ -21,6 +21,13 @@
                 <label for="yearInput">Year:</label>
                 <select id="yearInput"></select>
             </div>
+            <!-- 修改：GitHub 用户名、API Key 输入与拉取按钮 -->
+            <div class="control-group fetch-group">
+                <input type="text" id="githubUsername" placeholder="GitHub username" />
+                <!-- 新增：API Key 输入框，使用 password 隐藏内容 -->
+                <input type="password" id="apiKeyInput" placeholder="corsproxy API Key" />
+                <button id="fetchBtn" class="secondary">Fetch Real Data</button>
+            </div>
             <div class="legend-text">
                 Left-click to cycle commits (0-4) · Right-click to clear
             </div>

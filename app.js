@@ -13,6 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const levelColors = ['l0', 'l1', 'l2', 'l3', 'l4'];
+
+    // 在已有的变量声明区域增加
+    const fetchBtn = document.getElementById('fetchBtn');
+    const githubUsername = document.getElementById('githubUsername');
+    const apiKeyInput = document.getElementById('apiKeyInput');
     
     let commitData = JSON.parse(localStorage.getItem('gh-heatmap-data')) || {};
 
@@ -142,6 +147,69 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${y}-${m}-${d}`;
     }
 
+    // 新增：从第三方 API 拉取真实贡献数据
+    async function fetchRealContributions() {
+        const username = githubUsername.value.trim();
+        const year = parseInt(yearSelect.value);
+        
+        // 获取用户输入的 API Key
+        const API_KEY = apiKeyInput.value.trim(); 
+
+        if (!username) {
+            alert("Please enter a GitHub username.");
+            return;
+        }
+        if (!API_KEY) {
+            alert("Please enter your corsproxy.io API Key. You can get one for free at corsproxy.io");
+            return;
+        }
+
+        // 把 Key 存到本地，下次不用重新输
+        localStorage.setItem('corsproxy-api-key', API_KEY);
+
+        fetchBtn.disabled = true;
+        fetchBtn.textContent = "Fetching...";
+
+        try {
+            const targetApi = `https://github-contributions.vercel.app/api/v1/${username}?y=${year}`;
+
+            const params = new URLSearchParams({
+                key: API_KEY,
+                url: targetApi
+            });
+            const proxyUrl = `https://corsproxy.io/?${params}`;
+
+            const response = await fetch(proxyUrl);
+            if (!response.ok) throw new Error(`Proxy HTTP Error: ${response.status}`);
+            
+            const data = await response.json();
+            
+            const newCommitData = {};
+            if (data && Array.isArray(data.contributions)) {
+                data.contributions.forEach(item => {
+                    const level = parseInt(item.intensity, 10);
+                    if (item.date.startsWith(String(year)) && level > 0) {
+                        newCommitData[item.date] = level;
+                    }
+                });
+            }
+
+            commitData = newCommitData;
+            localStorage.setItem('gh-heatmap-data', JSON.stringify(commitData));
+            renderGraph();
+
+        } catch (error) {
+            console.error("Fetch error details:", error);
+            alert(`Failed to fetch data for "${username}".\nPlease check the browser console (F12) for details.`);
+        } finally {
+            fetchBtn.disabled = false;
+            fetchBtn.textContent = "Fetch Real Data";
+        }
+    }   
+
+    // 绑定事件
+    fetchBtn.addEventListener('click', fetchRealContributions);
+
     function generateBashScript() {
         const dates = Object.keys(commitData).sort();
         if (dates.length === 0) {
@@ -205,4 +273,10 @@ document.addEventListener('DOMContentLoaded', () => {
         copyBtn.textContent = 'Copied!';
         setTimeout(() => copyBtn.textContent = 'Copy to Clipboard', 2000);
     });
+
+    // 页面加载时，读取之前保存的 API Key
+    const savedApiKey = localStorage.getItem('corsproxy-api-key');
+    if (savedApiKey) {
+        apiKeyInput.value = savedApiKey;
+    }
 });

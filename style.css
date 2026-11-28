@@ -76,6 +76,52 @@ header { text-align: center; margin-bottom: 30px; }
 h1 { color: var(--accent-color); font-size: 24px; }
 .subtitle { color: var(--subtitle-color); font-size: 14px; }
 
+/* 更新 fetch-group 的样式 */
+.fetch-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap; /* 防止屏幕过小导致重叠，允许换行 */
+}
+
+/* 统一输入框的样式 */
+#githubUsername,
+#apiKeyInput {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+/* 分别控制宽度 */
+#githubUsername {
+    width: 150px;
+}
+#apiKeyInput {
+    width: 160px; /* API Key 通常比较长，稍微宽一点 */
+}
+
+#fetchBtn.secondary {
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 5px 12px;
+    font-size: 14px;
+    white-space: nowrap; /* 防止按钮文字换行 */
+}
+
+#fetchBtn.secondary:hover {
+    background-color: var(--border-color);
+}
+
+#fetchBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* ------- */
+
 .controls {
     display: flex;
     justify-content: space-between;
