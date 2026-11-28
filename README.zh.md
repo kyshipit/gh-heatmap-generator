@@ -2,6 +2,8 @@
 
 # GitHub 贡献图模拟器
 
+> **在线体验 (Live Demo)**: [https://kyshipit.github.io/gh-painter/](https://kyshipit.github.io/gh-painter/)
+
 一个用于学习和可视化模拟 GitHub 贡献图的、教育性开源 Web 工具。
 
 ## 使用声明
@@ -26,9 +28,10 @@
 
 ## 功能
 
+- **零配置在线使用**：无需下载任何代码，直接访问 [Live Demo](https://kyshipit.github.io/gh-painter/) 即可在浏览器中快速使用。
 - **可视化界面**：可点击的 7×53 网格，轻松绘制并可视化你想要的贡献图。
-- **真实数据拉取（新功能！）**：只需输入 GitHub 用户名，即可一键获取指定年份的真实贡献热力图，并直接渲染到本地网格中。**（注：此功能依赖 `corsproxy.io` 跨域代理，需在界面填入免费申请的 API Key）**
-- **API Key 本地记忆（新功能！）**：你只需在输入框中填入一次 `corsproxy.io` 的 API Key，浏览器会自动将其保存在本地，下次打开网页无需重复输入。
+- **真实数据拉取**：只需输入 GitHub 用户名，即可一键获取指定年份的真实贡献热力图，并直接渲染到本地网格中。**（注：此功能依赖 `corsproxy.io` 跨域代理，需在界面填入免费申请的 API Key）**
+- **API Key 本地记忆**：你只需在输入框中填入一次 `corsproxy.io` 的 API Key，浏览器会自动将其保存在本地，下次打开网页无需重复输入。
 - **右键快捷擦除**：左键点击循环切换提交次数（0-4），右键点击可直接清空该方格，修改更高效。
 - **精准月份对齐**：实时渲染月份标签，使其与所跨越的周完美对齐并居中。
 - **智能脚本生成**：使用原生函数和 for 循环生成高度优化的 Bash 脚本，使输出简洁易读。
@@ -45,16 +48,17 @@
 
 ## 使用方法
 
-1. 克隆此仓库或下载源文件（`index.html`、`style.css`、`app.js`）。
-2. 在任意现代浏览器中打开 `index.html`（无需本地服务器或 Node.js）。
-3. 从下拉菜单中选择目标年份。
-4. **获取 API Key（新功能）**：前往 [corsproxy.io](https://corsproxy.io/) 免费注册一个账号，复制你的专属 API Key。
-5. **拉取真实数据（新功能）**：在顶部输入框填入你的 GitHub 用户名和 API Key，点击 **Fetch Real Data** 按钮，网格会自动载入你当年的真实贡献。（你也可以跳过这步，直接手动点击网格绘制）。
-6. **手动微调**：**左键点击**网格选择日期和提交强度（在 0 到 4 之间循环），**右键点击**可快速清空该方格。
-7. 点击 “Generate Git Commit Commands”（生成 Git 提交命令）按钮。
-8. 点击 “Copy to Clipboard” 复制生成的 Bash 脚本。
-9. 在本地 Git 仓库中创建一个名为 `script.sh` 的新文件，粘贴复制的代码并保存。
-10. 在本地 Git 终端运行该脚本并推送：
+1. **最快用法**：直接打开 [在线体验链接](https://kyshipit.github.io/gh-painter/)，填入你的 API Key 即可开始。
+2. 克隆此仓库或下载源文件（`index.html`、`style.css`、`app.js`）。
+3. 在任意现代浏览器中打开 `index.html`（无需本地服务器或 Node.js）。
+4. 从下拉菜单中选择目标年份。
+5. **获取 API Key（新功能）**：前往 [corsproxy.io](https://corsproxy.io/) 免费注册一个账号，复制你的专属 API Key。
+6. **拉取真实数据（新功能）**：在顶部输入框填入你的 GitHub 用户名和 API Key，点击 **Fetch Real Data** 按钮，网格会自动载入你当年的真实贡献。（你也可以跳过这步，直接手动点击网格绘制）。
+7. **手动微调**：**左键点击**网格选择日期和提交强度（在 0 到 4 之间循环），**右键点击**可快速清空该方格。
+8. 点击 “Generate Git Commit Commands”（生成 Git 提交命令）按钮。
+9. 点击 “Copy to Clipboard” 复制生成的 Bash 脚本。
+10. 在本地 Git 仓库中创建一个名为 `script.sh` 的新文件，粘贴复制的代码并保存。
+11. 在本地 Git 终端运行该脚本并推送：
 
 ```bash
 bash script.sh
