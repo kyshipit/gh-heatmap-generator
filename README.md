@@ -22,9 +22,11 @@ Many developers try to generate fake contribution graphs using simple scripts li
 2. **Timezone Shift:** Specifying a date without a time (or defaulting to `00:00:00`) might shift the contribution block to the previous or next day due to UTC offset calculations.
 3. **Dual Timestamps:** Git maintains both `AuthorDate` and `CommitDate`. If they are not synchronized, GitHub's public caching system might ignore the historical date.
 
-## 🛠️ Features
+## Features
 
 - **Visual Interface:** A clickable 7x53 grid to easily paint and visualize your contribution graph.
+- **Real Data Fetching (New!):** Fetch your actual GitHub contribution graph by simply entering your username for a specific year. *(Note: This relies on the `corsproxy.io` CORS proxy, which requires a free API key).*
+- **API Key Local Memory (New!):** You only need to enter your `corsproxy.io` API key once. The browser will remember it in local storage for your next visit.
 - **Right-Click to Clear:** Left-click to cycle commit intensity (0-4), and right-click to instantly clear a specific cell for quick edits.
 - **Accurate Month Alignment:** Real-time rendering of month labels that perfectly align and center with the spanned weeks.
 - **Smart Script Generation:** Generates highly optimized Bash scripts using native functions and `for` loops, keeping the output concise and readable.
@@ -38,15 +40,18 @@ Many developers try to generate fake contribution graphs using simple scripts li
   <img src="assets/preview-light.png" width="48%" alt="Light Mode" />
 </div>
 
-## 🚀 How to Use
+## How to Use
 
 1. Clone this repository or download the source files (`index.html`, `style.css`, `app.js`).
 2. Open `index.html` in any modern web browser (No local server or Node.js required).
-3. Select the target year from the dropdown, **left-click** on the grid to select dates and commit intensity (0 to 4), or **right-click** to quickly clear a cell.
-4. Click the **"Generate Git Commit Commands"** button.
-5. Click **"Copy to Clipboard"** to copy the generated Bash script.
-6. Create a new file named `script.sh` in your local Git repository, paste the copied code, and save it.
-7. Run the script in your local Git terminal and push:
+3. Select the target year from the dropdown.
+4. **Get an API Key (New!):** Go to [corsproxy.io](https://corsproxy.io/), register for a free account, and copy your API Key.
+5. **Fetch Real Data (New!):** Enter your GitHub username and the API Key in the top input fields, then click **"Fetch Real Data"** to automatically load your real contributions onto the grid. *(Alternatively, you can skip this step and manually paint the grid).*
+6. **Manual Adjustments:** **Left-click** on the grid to cycle commit intensity (0 to 4), or **right-click** to quickly clear a cell.
+7. Click the **"Generate Git Commit Commands"** button.
+8. Click **"Copy to Clipboard"** to copy the generated Bash script.
+9. Create a new file named `script.sh` in your local Git repository, paste the copied code, and save it.
+10. Run the script in your local Git terminal and push:
 
 ```bash
 bash script.sh
